@@ -128,14 +128,14 @@ while True:
     # 2. оценка воздуха
     if ppm is None or ppm <= 0:
         msg, fresh_air = 'Нет данных CO2', False
-    elif ppm <= 600:
-        msg, fresh_air = 'Свежий воздух', False
+    elif ppm <= 800:
+        msg, fresh_air = 'Высокое качество', False
     elif ppm <= 1000:
-        msg, fresh_air = 'Допустимый уровень', False
-    elif ppm <= 1500:
-        msg, fresh_air = 'Плохое качество', True
+        msg, fresh_air = 'Среднее качество', False
+    elif ppm <= 1400:
+        msg, fresh_air = 'Граница нормы', True
     else:
-        msg, fresh_air = 'Плохой воздух', True
+        msg, fresh_air = 'Плохое качество', True
 
     green_led.value(temp is not None and temp > 30)
     red_led.value(fresh_air)
