@@ -354,7 +354,7 @@ def render_dashboard():
             annotation_text="Оптимум лето / максимум (26 °C)",
             annotation_position="top right",
         )
-        st.plotly_chart(fig_temp, use_container_width=True)
+        st.plotly_chart(fig_temp, width= 'stretch')
 
     with tab_hum:
         fig_hum = px.line(
@@ -380,7 +380,7 @@ def render_dashboard():
             annotation_text="Максимум (60 %)",
             annotation_position="top right",
         )
-        st.plotly_chart(fig_hum, use_container_width=True)
+        st.plotly_chart(fig_hum, width= 'stretch')
 
     with tab_co2:
         fig_co2 = px.line(
@@ -406,7 +406,7 @@ def render_dashboard():
             annotation_text="Граница нормы (1400 ppm)",
             annotation_position="top right",
         )
-        st.plotly_chart(fig_co2, use_container_width=True)
+        st.plotly_chart(fig_co2, width= 'stretch')
 
     st.markdown("---")
     st.subheader("📋 Журнал нарушений микроклимата")
@@ -437,7 +437,7 @@ def render_dashboard():
                     "Статус",
                 ]
             ],
-            use_container_width=True,
+            width= 'stretch',
             hide_index=True,
         )
 
