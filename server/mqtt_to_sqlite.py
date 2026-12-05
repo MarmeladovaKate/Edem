@@ -6,15 +6,15 @@ import config
 from datetime import datetime
 
 # --- НАСТРОЙКИ ---
-WOKWI_BROKER = "IP"  # Или test.mosquitto.org
+WOKWI_BROKER = config.VPS_IP  # Или test.mosquitto.org
 WOKWI_PORT = 1883
 WOKWI_TOPIC = "esp_data"  # Уточнить этот топик у сокомандника
 
-YOUR_MQTT_HOST = secrets.YOUR_MQTT_HOST
+YOUR_MQTT_HOST = config.YOUR_MQTT_HOST
 YOUR_MQTT_PORT = 1883
 YOUR_MQTT_TOPIC = "esp_data1"
-YOUR_MQTT_USER = secrets.YOUR_MQTT_USER
-YOUR_MQTT_PASS = secrets.YOUR_MQTT_PASS
+YOUR_MQTT_USER = config.YOUR_MQTT_USER
+YOUR_MQTT_PASS = config.YOUR_MQTT_PASS
 
 DB_NAME = "climate_data.db"
 
@@ -76,7 +76,7 @@ def on_message(client, userdata, msg):
 # --- НАСТРОЙКА КЛИЕНТА (ИСПРАВЛЕНО) ---
 # Создаем клиент один раз с корректным указанием API версии 2
 client = mqtt.Client(callback_api_version=mqtt.CallbackAPIVersion.VERSION2)
-client.username_pw_set("backend_service", "pass")
+client.username_pw_set(config.YOUR_MQTT_USER, config.YOUR_MQTT_PASS)
 client.on_connect = on_connect
 client.on_message = on_message
 client.connect(WOKWI_BROKER, WOKWI_PORT, 60)
