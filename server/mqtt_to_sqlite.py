@@ -2,7 +2,7 @@ import json
 import sqlite3
 from paho.mqtt import client as mqtt  # Импортируем один раз как mqtt
 import requests
-import secrets
+import config
 from datetime import datetime
 
 # --- НАСТРОЙКИ ---

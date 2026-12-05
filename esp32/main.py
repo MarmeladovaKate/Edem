@@ -5,7 +5,7 @@ import socket
 import ujson
 import network
 import mhz19
-import secrets
+import config
 from dht import DHT22
 from umqtt.simple import MQTTClient
 from st7735 import TFT, TFTColor
